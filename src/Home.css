@@ -3,10 +3,47 @@
    Farger og fonter kommer fra index.css
    ========================================================== */
 
+:root {
+  --wedding-red: #5C1A1B;   /* page 1 text colour */
+  --page-two-text: #5C1A1B; /* page 2 text colour */
+  --page-three-text: #5C1A1B; /* page 3 text colour */
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ---------- Scroll container ---------- */
 .home {
-  min-height: 100vh;
-  min-height: 100dvh;
-  /* svak papirfølelse: lysere midt, kantene går over i bakgrunnsfargen */
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.home::-webkit-scrollbar { display: none; }
+
+/* ---------- All pages ---------- */
+.snap-page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(24px, 6vw, 72px);
+}
+
+/* ---------- Page 1: paper background, red text ---------- */
+.home-main {
   background: radial-gradient(
     ellipse at center,
     #F0EDE7 0%,
@@ -15,12 +52,131 @@
   );
 }
 
-.home-main {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: flex;
+.home-main,
+.home-main * {
+  color: var(--wedding-red);
+}
+
+/* ---------- Page 2 ---------- */
+.page-two {
+  background: #AAAC5A;
+}
+
+.page-two,
+.page-two * {
+  color: var(--page-two-text);
+}
+
+/* ---------- Page 3 ---------- */
+.page-three {
+  background: #F0EDE7;
+}
+
+.page-three,
+.page-three * {
+  color: var(--page-three-text);
+}
+
+/* ---------- Fonts for pages 2 and 3 ---------- */
+.page-two h2,
+.page-three h2 {
+  font-family: var(--font-script);   /* swap for the curly font's real name */
+  font-weight: normal;
+  font-size: clamp(48px, 9vw, 110px);
+  line-height: 1;
+  margin: 0 0 0.4em;
+}
+
+.page-two p,
+.page-three p {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.6vw, 18px);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ---------- Page 2: split layout ---------- */
+.page-two .split {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
+  gap: clamp(24px, 6vw, 96px);
+}
+
+.page-two .split-left {
+  display: flex;
   justify-content: center;
-  padding: clamp(24px, 6vw, 72px);
+  align-items: center;
+  height: 100%;
+  /*border-right: 1px solid color-mix(in srgb, var(--page-two-text) 40%, transparent);*/
+  padding-right: clamp(24px, 6vw, 96px);
+}
+
+.page-two h2.split-word {
+  font-size: clamp(100px, 14vw, 75px);
+  margin: 0;
+  color:#5C1A1B;
+  transform: translateY(-200px);
+  padding-left: clamp(24px, 6vw, 96px);
+}
+
+.page-two .split-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vh, 36px);
+}
+
+.page-two .split-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.page-two .split-label,
+.page-two .split-text {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.page-two .split-label {
+  font-size: clamp(11px, 1.1vw, 13px);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.page-two .split-text {
+  opacity: 0.7;
+}
+
+.page-two .split-label {
+  font-size: clamp(15px, 1.8vw, 22px);
+}
+
+/* Stack on mobile */
+@media (max-width: 700px) {
+  .page-two .split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    height: auto;
+  }
+
+  .page-two .split-left {
+    border-right: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--page-two-text) 40%, transparent);
+    padding: 0 0 clamp(16px, 4vh, 32px);
+    height: auto;
+  }
+
+  .page-two h2.split-word {
+    font-size: clamp(56px, 18vw, 96px);
+  }
 }

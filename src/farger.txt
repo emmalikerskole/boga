@@ -1,0 +1,5 @@
+Denim: #486676
+Espresso: #281204
+Bluebell: #9FB2CD
+Pistachio: #AAAC5A
+Cotton: #F0EDE7
