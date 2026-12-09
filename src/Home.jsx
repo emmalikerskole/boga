@@ -9,7 +9,7 @@ export default function Home() {
       {/* Page 1 */}
       <section className="snap-page home-main">
         <CornerText position="top-left" lines={["Vi skal gifte oss!", ""]} />
-        <CornerText position="top-right" lines={["Oslo", "TEST"]} />
+        <CornerText position="top-right" lines={["Oslo"]} />
 
         <CouplePortrait photo={boga2} nameTop="Betina" nameBottom="Ali" />
 
@@ -19,8 +19,26 @@ export default function Home() {
 
       {/* Page 2 */}
       <section className="snap-page page-two">
-        <h2>Program</h2>
-        <p>Sted & dato kommer.</p>
+        <div className="split">
+          <div className="split-left">
+            <h2 className="split-word">Program</h2>
+          </div>
+
+          <ul className="split-list">
+            <li>
+              <span className="split-label">Fredag 22. oktober</span>
+              <span className="split-text">Shadi - Pakistansk bryllupsfest,</span>
+              <span className="split-text">Grønsand Gjestegård </span>
+              <span className="split-text">Grønsandveien 9, Sætre </span>
+            </li>
+            <li>
+              <span className="split-label">Lørdag 23. oktober</span>
+              <span className="split-text">Middag & fest,</span>
+              <span className="split-text">Gamlebyen Mat & Drikke</span>
+              <span className="split-text">St. Halvards gate 33, Oslo</span>
+            </li>
+          </ul>
+        </div>
       </section>
 
       {/* Page 3 */}
